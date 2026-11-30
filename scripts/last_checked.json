@@ -4,7 +4,7 @@
     "claude-code": "2.1.332",
     "codex": "0.172.0",
     "gemini-cli": "0.71.1",
-    "antigravity": "2.35.2"
+    "antigravity": "2.36.0"
   },
   "sources": {
     "antigravity/changelog": {
@@ -19,6 +19,7 @@
         ".antigravitycli",
         ".antigravitycli/",
         ".antigravityignore",
+        ".gemini",
         ".gemini/",
         ".mcp.json",
         "/.agents/hooks.json",
@@ -278,6 +279,7 @@
         "CLAUDE.md",
         "~/.claude",
         "~/.claude/",
+        "~/.claude/projects/",
         "~/.claude/remote/",
         "~/.claude/remote/ccd-cli/",
         "~/.claude/remote/plugins/",
