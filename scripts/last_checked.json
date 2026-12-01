@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "versions": {
-    "claude-code": "2.1.332",
+    "claude-code": "2.1.333",
     "codex": "0.172.0",
     "gemini-cli": "0.71.1",
     "antigravity": "2.36.0"
@@ -277,6 +277,7 @@
         "/.claude/worktrees/",
         "CLAUDE.local.md",
         "CLAUDE.md",
+        "settings.local.json",
         "~/.claude",
         "~/.claude/",
         "~/.claude/projects/",
@@ -414,9 +415,6 @@
         "~/.claude/skills",
         "~/.claude/skills/",
         "~/.claude/skills/.trash/",
-        "~/.claude/skills/codebase-visualizer/SKILL.md",
-        "~/.claude/skills/codebase-visualizer/scripts",
-        "~/.claude/skills/codebase-visualizer/scripts/visualize.py",
         "~/.claude/skills/render-chart/",
         "~/.claude/skills/summarize-changes",
         "~/.claude/skills/summarize-changes/SKILL.md",
@@ -512,14 +510,8 @@
     },
     "copilot/agent-skills": {
       "tokens": [
-        ".agents/skills/",
-        ".claude/skills/",
-        ".github/skills/",
         "AGENTS.md",
-        "copilot-instructions.md",
-        "~/.agents/skills/",
-        "~/.claude/skills/",
-        "~/.copilot/skills/"
+        "copilot-instructions.md"
       ]
     },
     "copilot/custom-agents": {
