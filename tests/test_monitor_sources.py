@@ -19,6 +19,7 @@ FIXTURES = ROOT / "tests/fixtures"
 # 不會觸發 CI；測試若讀 live baseline，上游改版就會讓 main 靜默變紅（2026-10-21 起
 # claude-directory 改版即是如此）。新增監控來源時，請一併在此快照補上該來源。
 BASELINE = json.loads((FIXTURES / "monitor-baseline.json").read_text(encoding="utf-8"))
+MIGRATED = json.loads((FIXTURES / "monitor-migrated-sources.json").read_text(encoding="utf-8"))
 
 
 class MigratedSourceTests(unittest.TestCase):
@@ -29,7 +30,7 @@ class MigratedSourceTests(unittest.TestCase):
 
     def test_source_endpoints_and_precise_memory_tokens(self):
         sources = {f"{tool}/{name}": url for tool, name, url in MONITOR.SOURCES}
-        self.assertEqual(32, len(MONITOR.SOURCES))
+        self.assertEqual(33, len(MONITOR.SOURCES))
         self.assertEqual(len(MONITOR.SOURCES), len(sources))
         self.assertNotIn("antigravity/ide-skills", sources)
         self.assertEqual("https://antigravity.google/docs/changelog.md", sources["antigravity/changelog"])
@@ -51,6 +52,8 @@ class MigratedSourceTests(unittest.TestCase):
             "claude-code/sub-agents": {".claude/agent-memory/", ".claude/agent-memory-local/"},
             # C-73 的見證自 customization 總覽移到 custom-agents（2026-11-05 官方改版）。
             "copilot/custom-agents": {".github/agents/planner.agent.md"},
+            # C-74／C-75 的見證自 agent-skills 移到 reference 頁（2026-12-01 官方改版）。
+            "copilot/agent-skills-reference": {".github/skills/", "~/.copilot/skills/"},
             "claude-code/desktop": {".claude/launch.json"},
             # C-122 的專頁見證；claude-directory 的寫法會在完整路徑與相對名稱之間切換。
             "claude-code/output-styles": {".claude/output-styles", ".claude/output-styles/"},
@@ -83,6 +86,9 @@ class MigratedSourceTests(unittest.TestCase):
                     with HTTPError(url, 404, "Not Found", {}, None) as error:
                         raise error
                 return redirect
+            if key in MONITOR.SCOPED_SOURCES:
+                # 範圍限定的來源需要真實版面，光有 token 清單找不到目標片段。
+                return MIGRATED[key]
             body = " ".join(baseline["sources"][key]["tokens"])
             if update_other and key == "antigravity/skills":
                 body += " .agents/skills/migration-probe/SKILL.md"
@@ -249,6 +255,79 @@ class DiscoveryManifestTests(unittest.TestCase):
                 self.assertNotIn(f"**{claim}**", blind)
                 line = next(l for l in covered.splitlines() if f"**{claim}**" in l)
                 self.assertIn(self.KEY, line)
+
+
+
+class ScopedSourceTests(unittest.TestCase):
+    """C-74／C-75：只監控 Agent Skills reference 表的 Copilot 列（PR #57 review）。"""
+
+    KEY = "copilot/agent-skills-reference"
+    PAGE = json.loads((FIXTURES / "monitor-migrated-sources.json").read_text(encoding="utf-8"))[KEY]
+    ROW = "Copilot Project: .github/skills/ Personal: ~/.copilot/skills/"
+    COPILOT = {".github/skills/", "~/.copilot/skills/"}
+
+    def tokens(self, page):
+        return MONITOR.extract_tokens(MONITOR.scope_source_text(self.KEY, MONITOR.normalize(page)))
+
+    def test_fixture_repeats_copilot_paths_outside_the_row(self):
+        # 這正是 review 指出的情境：其他列與段落仍會留下相同路徑。
+        rest = self.PAGE.replace(self.ROW, "", 1)
+        self.assertEqual(1, self.PAGE.count(self.ROW))
+        self.assertTrue(self.COPILOT <= MONITOR.extract_tokens(MONITOR.normalize(rest)))
+
+    def test_only_the_copilot_row_is_monitored(self):
+        self.assertEqual(self.COPILOT, self.tokens(self.PAGE))
+        self.assertEqual(self.COPILOT, set(BASELINE["sources"][self.KEY]["tokens"]))
+
+    def test_renamed_row_reports_the_old_paths_as_removed(self):
+        page = self.PAGE.replace(self.ROW, "Copilot Project: .github/copilot-skills/ Personal: ~/.copilot/agent-skills/")
+        added, removed = MONITOR.token_changes(self.tokens(page), self.COPILOT)
+        self.assertEqual(["~/.copilot/agent-skills/"], added)
+        self.assertEqual([".github/skills/", "~/.copilot/skills/"], removed)
+
+    def test_missing_or_duplicated_row_is_a_visible_failure(self):
+        for page in (self.PAGE.replace(self.ROW, "Copilot"), self.PAGE + " " + self.ROW):
+            with self.subTest(rows=page.count(self.ROW)), self.assertRaisesRegex(ValueError, "C-74／C-75"):
+                self.tokens(page)
+
+    def test_other_sources_are_not_scoped(self):
+        text = MONITOR.normalize(self.PAGE)
+        for tool, name, _url in MONITOR.SOURCES:
+            key = f"{tool}/{name}"
+            if key != self.KEY:
+                with self.subTest(source=key):
+                    self.assertEqual(text, MONITOR.scope_source_text(key, text))
+
+    def run_monitor(self, page):
+        baseline = {"schema": MONITOR.SCHEMA_VERSION, "versions": {},
+                    "sources": {self.KEY: {"tokens": sorted(self.COPILOT)}}}
+        tool, name = self.KEY.split("/", 1)
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "baseline.json"
+            path.write_text(json.dumps(baseline), encoding="utf-8")
+            out = StringIO()
+            with (mock.patch.object(MONITOR, "BASELINE_PATH", str(path)),
+                  mock.patch.object(MONITOR, "SOURCES", [(tool, name, "https://example.invalid/skills-ref")]),
+                  mock.patch.object(MONITOR, "fetch", return_value=page),
+                  mock.patch.object(MONITOR, "NPM_PACKAGES", {}),
+                  mock.patch.object(MONITOR, "fetch_antigravity_version", return_value=None),
+                  mock.patch.object(sys, "argv", ["check_updates.py"]), redirect_stdout(out)):
+                MONITOR.main()
+            after = json.loads(path.read_text(encoding="utf-8"))
+        return out.getvalue(), after
+
+    def test_unchanged_page_raises_no_alert(self):
+        report, _ = self.run_monitor(self.PAGE)
+        self.assertIn("## ✅ 無異動", report)
+        self.assertNotIn("[SIGNAL:", report)
+
+    def test_removed_row_fails_loudly_and_keeps_the_baseline(self):
+        """修正前：Local 列與 Codex 段落仍在，整頁 token 不變，這裡毫無訊號。"""
+        report, after = self.run_monitor(self.PAGE.replace(self.ROW, "Copilot"))
+        self.assertIn("[SIGNAL: CHECK_FAILED]", report)
+        self.assertIn("Copilot 列", report)
+        self.assertNotIn("**消失**", report)
+        self.assertEqual(sorted(self.COPILOT), after["sources"][self.KEY]["tokens"])
 
 
 if __name__ == "__main__":

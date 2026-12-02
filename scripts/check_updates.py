@@ -115,6 +115,9 @@ SOURCES = [
     ("copilot", "customization", "https://code.visualstudio.com/docs/copilot/customization/overview"),
     ("copilot", "prompt-files", "https://code.visualstudio.com/docs/copilot/customization/prompt-files"),
     ("copilot", "agent-skills", "https://code.visualstudio.com/docs/copilot/customization/agent-skills"),
+    # 2026-12-01 起 agent-skills 頁把技能目錄表搬到 reference 頁，只留「See Skill locations」連結；
+    # C-74（~/.copilot/skills/）與 C-75（.github/skills/）因此失去唯一見證（Issue #56）。
+    ("copilot", "agent-skills-reference", "https://code.visualstudio.com/docs/agents/reference/agent-skills-reference"),
     # 2026-11-05 起 customization 總覽頁不再列出 `*.agent.md`，C-73 成為盲區；
     # custom-agents 頁仍以 `.github/agents/<name>.agent.md` 範例說明。
     ("copilot", "custom-agents", "https://code.visualstudio.com/docs/copilot/customization/custom-agents"),
@@ -332,6 +335,34 @@ def derived_path_notes(key, text):
         f"\n〔{DERIVED_NOTE}〕 .agents/{name} ：本頁明示 manifest 放在專案的工作區資料夾，"
         "且 manifest 清單列有此檔名。"
         for name in names)
+
+
+# 來源專屬的範圍限定：只監控頁面中的指定片段。
+# VS Code 的 Agent Skills reference 頁同時在 Copilot 列、已停用的 Local 列與 Codex 段落
+# 提到 `.github/skills/`／`~/.copilot/skills/`（PR #57 review）。整頁的 token 集合因此
+# 看不出 Copilot 列的變化：整列拿掉時毫無訊號，改名時也只抓得到新增那一半。
+# 改為只監控 Copilot 那一列；其他列的目錄另有來源見證。找不到唯一的一列時拋出例外，
+# 走既有的 CHECK_FAILED 路徑（保留舊基準、報告可見），由人工核對 C-74／C-75。
+SCOPED_SOURCES = {
+    "copilot/agent-skills-reference": (
+        re.compile(r"\bCopilot\s+Project:\s*\S+\s+Personal:\s*\S+"),
+        "Skill directories 表的 Copilot 列",
+        "C-74／C-75",
+    ),
+}
+
+
+def scope_source_text(key, text):
+    """回傳要抽取 token 的文字；指定來源只保留唯一的目標片段。"""
+    rule = SCOPED_SOURCES.get(key)
+    if rule is None:
+        return text
+    pattern, label, claims = rule
+    matches = pattern.findall(text)
+    if len(matches) != 1:
+        raise ValueError(f"找不到唯一的{label}（實得 {len(matches)} 個）；"
+                         f"頁面可能改版，本次保留舊基準，請人工核對 {claims}")
+    return matches[0]
 
 
 def token_comparison_key(token):
@@ -744,6 +775,7 @@ def main():
             raw = source_body(url)
             text = normalize(raw)
             text += derived_path_notes(key, text)
+            text = scope_source_text(key, text)
         except Exception as exc:  # noqa: BLE001
             failures.append((key, str(exc)))
             # 抓取失敗時保留舊基準，下次再檢查，避免誤判為「路徑消失」

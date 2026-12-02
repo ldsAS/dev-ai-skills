@@ -490,6 +490,12 @@
         "~/.copilot/skills/"
       ]
     },
+    "copilot/agent-skills-reference": {
+      "tokens": [
+        ".github/skills/",
+        "~/.copilot/skills/"
+      ]
+    },
     "copilot/custom-agents": {
       "tokens": [
         ".github/agents/planner.agent.md",

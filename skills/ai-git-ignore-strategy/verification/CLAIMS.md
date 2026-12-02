@@ -3,7 +3,7 @@
 本 skill 對外部工具行為所做的每一條路徑主張，及其依據、取證時間與狀態。
 狀態定義與維護規則見 [`README.md`](./README.md)。
 
-**最後更新**：2026-11-26（Issue #50～#52：新增 C-123，裸家目錄 token 不再向下扇出；C-64／C-79 補記 Antigravity CLI 讀取 `~/.agents/skills/`，共 104 列。前次 2026-11-17：Issue #47：新增 C-122，五版放行 `.claude/output-styles/`，共 103 列；新增監控來源 `claude-code/output-styles`。前次 2026-11-10：Issue #43：新增 C-120／C-121，五版精準放行 `.agents/agents.json`／`.agents/plugins.json`，共 102 列；新增監控來源 `antigravity/customization-discovery`，其 manifest 完整路徑為推導見證（PR #44 review）。前次：G5 CLI 實測確認 C-110／C-119 的版本限定行為；C 批：七列恢復表格，C 批摘要同步 99 列；D 批新增 C-119 後為 100 列；被取代 status 不參與現行候選比對，C-117 政策範例移到主張欄，所有歷史證據保留。）
+**最後更新**：2026-12-02（Issue #56：VS Code 把技能目錄表搬到 Agent Skills reference 頁，新增監控來源 `copilot/agent-skills-reference`，C-74／C-75 恢復見證；主張與範本不變。前次 2026-11-26：Issue #50～#52：新增 C-123，裸家目錄 token 不再向下扇出；C-64／C-79 補記 Antigravity CLI 讀取 `~/.agents/skills/`，共 104 列。前次 2026-11-17：Issue #47：新增 C-122，五版放行 `.claude/output-styles/`，共 103 列；新增監控來源 `claude-code/output-styles`。前次 2026-11-10：Issue #43：新增 C-120／C-121，五版精準放行 `.agents/agents.json`／`.agents/plugins.json`，共 102 列；新增監控來源 `antigravity/customization-discovery`，其 manifest 完整路徑為推導見證（PR #44 review）。前次：G5 CLI 實測確認 C-110／C-119 的版本限定行為；C 批：七列恢復表格，C 批摘要同步 99 列；D 批新增 C-119 後為 100 列；被取代 status 不參與現行候選比對，C-117 政策範例移到主張欄，所有歷史證據保留。）
 
 **整合來源**：M0／M1（PR #18）、Rules（PR #19）及 changelog（PR #22）已合併 main；本輪基底 `d49a0d6`。C 批修復在獨立分支，尚未合併。各輪歷史交接的當時狀態保留。
 
@@ -346,6 +346,11 @@
 
 - **C-64／C-79** — [Antigravity changelog](https://antigravity.google/docs/changelog.md) CLI 1.5.16（2026-11-24）原文 “Added discovery of user-global skills in `~/.agents/skills`, so cross-tool Agent Skills appear in `/skills`, `/` autocomplete, and agent turns, with skills in `~/.gemini` taking precedence on name collisions.”。只確認官方公告，未執行 CLI。
 - **同輪其他路徑** — `~/.gemini/antigravity-cli/conversations`（CLI 改為保留全部對話）為家目錄，不需專案規則；Claude desktop 頁的 `.claude/skills/` 出自企業版系統管理目錄（如 `/etc/claude-code/.claude/skills/<skill-name>/SKILL.md`），不是專案路徑。
+
+### 2026-12-02 監控見證來源轉移（Issue #56，主張與範本不變）
+
+- **C-74／C-75** — 2026-12-01 起 [Copilot agent-skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills) 頁不再列出技能目錄，改為 “For project and personal skill directories, see Skill locations”，連到 [Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)。該頁原文 “Store project skills in the repository when you want to share them with contributors. Store personal skills in your home directory to use them across workspaces.”，並以表格列出 Copilot Project `.github/skills/`、Personal `~/.copilot/skills/`（另列 Claude 的 `.claude/skills/`、`~/.claude/skills/` 與 Codex 的 `.agents/skills/`、`~/.agents/skills/`）。C-75 應提交、C-74 位於家目錄的判定不變；已加入監控來源 `copilot/agent-skills-reference`，並**只監控該表的 Copilot 列**：同頁已停用的 Local 列與 Codex 段落也重複提到這兩個路徑，整頁的 token 集合看不出 Copilot 列的變化（PR #57 review）。範圍限定後，路徑改名會同時報告舊路徑消失；整列消失則報告檢查失敗、保留舊基準。其餘四個目錄原本就有其他來源見證。
+- **同輪其他路徑** — `~/.claude/skills/codebase-visualizer/...` 是 Claude skills 頁的家目錄範例技能，移除不影響判定；desktop 頁單獨出現的 `settings.local.json` 是 C-03 的語彙別名。Issue #55 的 `~/.claude/projects/`（desktop 頁新增）屬 C-07，判定不變。
 
 ## 交接輪次紀錄
 
