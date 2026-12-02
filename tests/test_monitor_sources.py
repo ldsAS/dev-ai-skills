@@ -29,7 +29,7 @@ class MigratedSourceTests(unittest.TestCase):
 
     def test_source_endpoints_and_precise_memory_tokens(self):
         sources = {f"{tool}/{name}": url for tool, name, url in MONITOR.SOURCES}
-        self.assertEqual(32, len(MONITOR.SOURCES))
+        self.assertEqual(33, len(MONITOR.SOURCES))
         self.assertEqual(len(MONITOR.SOURCES), len(sources))
         self.assertNotIn("antigravity/ide-skills", sources)
         self.assertEqual("https://antigravity.google/docs/changelog.md", sources["antigravity/changelog"])
@@ -51,6 +51,8 @@ class MigratedSourceTests(unittest.TestCase):
             "claude-code/sub-agents": {".claude/agent-memory/", ".claude/agent-memory-local/"},
             # C-73 的見證自 customization 總覽移到 custom-agents（2026-11-05 官方改版）。
             "copilot/custom-agents": {".github/agents/planner.agent.md"},
+            # C-74／C-75 的見證自 agent-skills 移到 reference 頁（2026-12-01 官方改版）。
+            "copilot/agent-skills-reference": {".github/skills/", "~/.copilot/skills/"},
             "claude-code/desktop": {".claude/launch.json"},
             # C-122 的專頁見證；claude-directory 的寫法會在完整路徑與相對名稱之間切換。
             "claude-code/output-styles": {".claude/output-styles", ".claude/output-styles/"},

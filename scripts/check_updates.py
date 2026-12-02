@@ -115,6 +115,9 @@ SOURCES = [
     ("copilot", "customization", "https://code.visualstudio.com/docs/copilot/customization/overview"),
     ("copilot", "prompt-files", "https://code.visualstudio.com/docs/copilot/customization/prompt-files"),
     ("copilot", "agent-skills", "https://code.visualstudio.com/docs/copilot/customization/agent-skills"),
+    # 2026-12-01 起 agent-skills 頁把技能目錄表搬到 reference 頁，只留「See Skill locations」連結；
+    # C-74（~/.copilot/skills/）與 C-75（.github/skills/）因此失去唯一見證（Issue #56）。
+    ("copilot", "agent-skills-reference", "https://code.visualstudio.com/docs/agents/reference/agent-skills-reference"),
     # 2026-11-05 起 customization 總覽頁不再列出 `*.agent.md`，C-73 成為盲區；
     # custom-agents 頁仍以 `.github/agents/<name>.agent.md` 範例說明。
     ("copilot", "custom-agents", "https://code.visualstudio.com/docs/copilot/customization/custom-agents"),
