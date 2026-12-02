@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "versions": {
-    "claude-code": "2.1.333",
-    "codex": "0.172.0",
-    "gemini-cli": "0.71.1",
-    "antigravity": "2.36.0"
+    "claude-code": "2.1.334",
+    "codex": "0.173.0",
+    "gemini-cli": "0.72.0",
+    "antigravity": "2.37.0"
   },
   "sources": {
     "antigravity/changelog": {
@@ -512,6 +512,12 @@
       "tokens": [
         "AGENTS.md",
         "copilot-instructions.md"
+      ]
+    },
+    "copilot/agent-skills-reference": {
+      "tokens": [
+        ".github/skills/",
+        "~/.copilot/skills/"
       ]
     },
     "copilot/custom-agents": {
