@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "versions": {
-    "claude-code": "2.1.334",
-    "codex": "0.173.0",
+    "claude-code": "2.1.337",
+    "codex": "0.174.0",
     "gemini-cli": "0.72.0",
-    "antigravity": "2.37.0"
+    "antigravity": "2.38.0"
   },
   "sources": {
     "antigravity/changelog": {
@@ -122,6 +122,7 @@
         "/.agents/rules/",
         "AGENTS.md",
         "GEMINI.md",
+        "~/.gemini",
         "~/.gemini/AGENTS.md",
         "~/.gemini/GEMINI.md",
         "~/.gemini/config/AGENTS.md",
@@ -446,6 +447,7 @@
     "codex/changelog": {
       "tokens": [
         ".agents/plugins/marketplace.json",
+        ".codex",
         ".codex-plugin/",
         ".codex-plugin/plugin.json",
         ".codex/",
