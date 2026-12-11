@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "versions": {
-    "claude-code": "2.1.337",
-    "codex": "0.174.0",
-    "gemini-cli": "0.72.0",
-    "antigravity": "2.38.0"
+    "claude-code": "2.1.341",
+    "codex": "0.177.1",
+    "gemini-cli": "0.73.0",
+    "antigravity": "2.39.0"
   },
   "sources": {
     "antigravity/changelog": {
@@ -187,6 +187,8 @@
         "~/.claude/plugins/.trash",
         "~/.claude/plugins/cache",
         "~/.claude/plugins/known_marketplaces.json",
+        "~/.claude/projects",
+        "~/.claude/rules",
         "~/.claude/seed-admin",
         "~/.claude/session-env",
         "~/.claude/sessions",
