@@ -157,9 +157,11 @@ CLAUDE.local.md
 # （CODEX_HOME 預設 ~/.codex），不寫入專案。見 C-17。
 .gemini/*
 !.gemini/settings.json
-# Antigravity 產品 2.17.0 的專案 customization 設定，不能直接外推 CLI（C-116）。
-# 可能含 personal_customization_dir 等個人路徑；先檢視內容及專案分享政策再啟用。
-# !.gemini/config.json
+# 共用 repo 的個人資料夾設定。官方用途：團隊為每個人在 repo 內指定個人資料夾，
+# 例如 "personal_customization_dir": "people/{user}"；不提交的話隊友讀不到（C-124，取代 C-116）。
+# 只用 {user} 模板，不要寫死某個人的路徑；個人資料夾名稱要與各人的 OS 帳號一致
+# （USER，Windows 為 USERNAME），否則展開後對不上，同樣靜默失效。提交前先看內容。
+!.gemini/config.json
 !.gemini/skills/
 .gemini/skills/*
 # !.gemini/skills/<project-skill>/

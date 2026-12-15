@@ -50,15 +50,15 @@ class ClaimsLedgerTests(unittest.TestCase):
 
     def test_real_current_hits_preserve_successors_and_uncertain_entry(self):
         claims=M.load_claims();by_id={c['id']:c for c in claims}
-        for retired in ('C-41','C-42','C-47','C-48','C-81','C-117'):
+        for retired in ('C-41','C-42','C-47','C-48','C-81','C-116','C-117'):
             self.assertNotIn(retired,by_id)
-        for active in ('C-110','C-111','C-114','C-115','C-116'):
+        for active in ('C-110','C-111','C-114','C-115','C-124'):
             self.assertIn(active,by_id)
         for token,needed in [('.agents/AGENTS.md','C-115'),('~/.gemini/config/skills/','C-110'),
-                             ('~/.gemini/antigravity/skills/','C-111')]:
+                             ('~/.gemini/antigravity/skills/','C-111'),('.gemini/config.json','C-124')]:
             hits={c['id'] for c in M.claims_for_token(token,claims)}
             self.assertIn(needed,hits)
-            self.assertFalse(hits & {'C-41','C-42','C-47','C-48','C-81'})
+            self.assertFalse(hits & {'C-41','C-42','C-47','C-48','C-81','C-116'})
 
     def test_policy_examples_are_preserved_but_not_external_path_claims(self):
         rows={r[0]:r for r in M.CLAIM_ROW_RE.findall(Path(M.CLAIMS_PATH).read_text(encoding='utf-8'))}
