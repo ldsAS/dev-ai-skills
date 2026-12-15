@@ -191,7 +191,7 @@ C-105 兩個記憶目錄與 C-83 已分別接入精準來源。歷史數字（09
 | :--- | :--- |
 | C-24 `~/.gemini/tmp/`、C-78 `User/workspaceStorage/` | 含正向位置事實，移動時仍需人工複驗；不因位於 repo 外就算純反向主張 |
 | C-55 `.agents/ORIGINAL_REQUEST.md` | 歷史二進位取證，現有官方來源無精準 token；C-117 的子目錄排除是防禦政策，尚無寫入證據 |
-| C-41 `.agents/AGENTS.md`、C-42 `.agents/settings.json` | 保留 1.0.13 歷史；現行文件／政策分別由 C-115／C-116 取代。即使歷史列被新 token 命中，也不代表舊否定結論重新成立 |
+| C-41 `.agents/AGENTS.md`、C-42 `.agents/settings.json` | 保留 1.0.13 歷史；現行文件／政策分別由 C-115／C-116 取代（C-116 於 2026-12-15 再由 C-124 取代）。即使歷史列被新 token 命中，也不代表舊否定結論重新成立 |
 | C-43 `.agents/settings.local.json` | 負向讀取主張只限受檢版本；未有新反證，仍需人工複驗。Git 排除成立不證明檔案存在或不存在 |
 | C-110 CLI 全域探索 | 此歷史輪次維持有疑；10-01 的 CLI 1.2.14 限定實測見下方 G5，不改 installer |
 | IDE Workflows 的時間／機制文字 | [新頁](https://antigravity.google/docs/ide/workflows.md) 09-24 取得 2,181 bytes 正文，現有抽取器 0 token；文件規劃於 2026-11-01 前轉向 skills。已人工複閱，不加入零 token 來源假裝涵蓋；後續複驗節奏／監控方式由 M2／M3 設計 |

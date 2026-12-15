@@ -3,7 +3,7 @@
 本 skill 對外部工具行為所做的每一條路徑主張，及其依據、取證時間與狀態。
 狀態定義與維護規則見 [`README.md`](./README.md)。
 
-**最後更新**：2026-12-02（Issue #56：VS Code 把技能目錄表搬到 Agent Skills reference 頁，新增監控來源 `copilot/agent-skills-reference`，C-74／C-75 恢復見證；主張與範本不變。前次 2026-11-26：Issue #50～#52：新增 C-123，裸家目錄 token 不再向下扇出；C-64／C-79 補記 Antigravity CLI 讀取 `~/.agents/skills/`，共 104 列。前次 2026-11-17：Issue #47：新增 C-122，五版放行 `.claude/output-styles/`，共 103 列；新增監控來源 `claude-code/output-styles`。前次 2026-11-10：Issue #43：新增 C-120／C-121，五版精準放行 `.agents/agents.json`／`.agents/plugins.json`，共 102 列；新增監控來源 `antigravity/customization-discovery`，其 manifest 完整路徑為推導見證（PR #44 review）。前次：G5 CLI 實測確認 C-110／C-119 的版本限定行為；C 批：七列恢復表格，C 批摘要同步 99 列；D 批新增 C-119 後為 100 列；被取代 status 不參與現行候選比對，C-117 政策範例移到主張欄，所有歷史證據保留。）
+**最後更新**：2026-12-15（Issue #60：新增 C-124 取代 C-116，五版改為預設放行 `.gemini/config.json`，共 105 列。前次 2026-12-02：Issue #56：VS Code 把技能目錄表搬到 Agent Skills reference 頁，新增監控來源 `copilot/agent-skills-reference`，C-74／C-75 恢復見證；主張與範本不變。前次 2026-11-26：Issue #50～#52：新增 C-123，裸家目錄 token 不再向下扇出；C-64／C-79 補記 Antigravity CLI 讀取 `~/.agents/skills/`，共 104 列。前次 2026-11-17：Issue #47：新增 C-122，五版放行 `.claude/output-styles/`，共 103 列；新增監控來源 `claude-code/output-styles`。前次 2026-11-10：Issue #43：新增 C-120／C-121，五版精準放行 `.agents/agents.json`／`.agents/plugins.json`，共 102 列；新增監控來源 `antigravity/customization-discovery`，其 manifest 完整路徑為推導見證（PR #44 review）。前次：G5 CLI 實測確認 C-110／C-119 的版本限定行為；C 批：七列恢復表格，C 批摘要同步 99 列；D 批新增 C-119 後為 100 列；被取代 status 不參與現行候選比對，C-117 政策範例移到主張欄，所有歷史證據保留。）
 
 **整合來源**：M0／M1（PR #18）、Rules（PR #19）及 changelog（PR #22）已合併 main；本輪基底 `d49a0d6`。C 批修復在獨立分支，尚未合併。各輪歷史交接的當時狀態保留。
 
@@ -12,9 +12,9 @@
 | 已驗證 | 91 |
 | 結構性 | 4 |
 | 移出範圍 | 3 |
-| 被取代 | 6 |
+| 被取代 | 7 |
 | 有疑 | 0 |
-| **總計** | **104** |
+| **總計** | **105** |
 
 ---
 
@@ -179,7 +179,8 @@
 | ID | 路徑 | 主張 | 依據 | 取證日 | 版本 | 狀態 |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | C-115 | `.agents/AGENTS.md`、`.agents/GEMINI.md`、`.agents/rules.json` | 取代 C-41 的無版本限制否定。現行官方 Rules 的一般目錄層段落列出前兩檔；`rules.json` 可登記巢狀 rules 與共用設定，未登記的巢狀 `.md` 不在預設平坦掃描範圍。五版精準放行三檔。**分享殘留風險**：官方範例用 `../` 引用共用規則，須核對實際解析位置與隊友環境可用性；`../` 本身不保證指 repo 外。若內容含私人絕對路徑，提交前調整或精準排除，不把放行當成整份適合分享的保證。**只驗證文件及 Git 規則，未驗證各 surface／版本 runtime；歷史觀察保留 C-41。** | [官方 Rules](https://antigravity.google/docs/rules.md)＋五版 Git 邊界測試；來源指紋與分類見 [09-24 實作](./rounds/2026-09-24-codex.rules-followup-implementation.md) | 2026-09-24 | 文件快照（產品 2.17.0 時期）；未執行 runtime | 已驗證 |
-| C-116 | `.gemini/config.json` | 取代 C-42 的無版本限制否定。產品 2.17.0 公告說 repository customization 改讀此檔，舊 `.agents/settings.json` 不再讀取；不推定中間版本或 CLI 1.x 支援情況。公告提到 `personal_customization_dir`，完整內容未必適合共享，因此五版預設排除，提供註解式 opt-in；先看內容及專案分享政策。**不新增巢狀 config 排除**：本輪只有 repo 根目錄用途依據；與 C-117 已有逐字 prompt 性質證據的防禦政策不同，不為形式對稱擴大規則。 | [官方 changelog 2.17.0](https://antigravity.google/changelog)＋五版預設／opt-in Git 邊界測試 | 2026-09-24 | 產品 2.17.0 文件；未驗證 CLI／runtime | 已驗證 |
+| C-116 | `.gemini/config.json` | 取代 C-42 的無版本限制否定。產品 2.17.0 公告說 repository customization 改讀此檔，舊 `.agents/settings.json` 不再讀取；不推定中間版本或 CLI 1.x 支援情況。公告提到 `personal_customization_dir`，完整內容未必適合共享，因此五版預設排除，提供註解式 opt-in；先看內容及專案分享政策。**不新增巢狀 config 排除**：本輪只有 repo 根目錄用途依據；與 C-117 已有逐字 prompt 性質證據的防禦政策不同，不為形式對稱擴大規則。 | [官方 changelog 2.17.0](https://antigravity.google/changelog)＋五版預設／opt-in Git 邊界測試 | 2026-09-24 | 產品 2.17.0 文件；未驗證 CLI／runtime | 被取代→C-124 |
+| C-124 | `.gemini/config.json` | **取代 C-116 的預設排除 → 五版預設放行。** 官方 Customization discovery 頁的〈Personal folders in a shared repository〉一節：“Some teams keep a folder for each person inside a shared repository. To make Antigravity load each person’s customizations from their own folder, add a `.gemini/config.json` file at the repository root”，範例 `{"personal_customization_dir": "people/{user}"}`；`{user}` 由各人執行時的 `USER`（Windows 為 `USERNAME`）或 OS 帳號名稱展開，路徑自 repo 根目錄解析、讀取其中的 `.agents/`。檔案內容因此是共用模板，不是某個人的路徑；不提交的話隊友讀不到，功能靜默失效。C-116 的兩個顧慮都已由官方回答：①「可能含個人路徑」→ 官方設計用 `{user}` 模板；②「不能外推 CLI」→ 該頁標明適用 Antigravity App、CLI、IDE extensions（VS Code、Visual Studio、Eclipse）與 Antigravity IDE。**防呆**：只用 `{user}` 模板、不寫死某個人的路徑（寫死等於把一個人的路徑釘進共用 repo）；個人資料夾名稱要與各人帳號一致，否則展開後對不上，同樣靜默失效；提交前先看內容。**優先序**：個人資料夾內的自訂優先於專案自己的 `.agents/`（官方〈Which customization wins〉：同名技能或自訂 agent 衝突時，repo 內個人資料夾排第 1 順位，其次才是 workspace），是設計而非缺陷。`.gemini/config.json.bak` 等變形仍排除；不新增子目錄規則（沿用 C-116 的判斷）。這段說明最晚在 2026-11-10 已出現在同一頁（`3d8eb0c` 的測試快照與 `0c3fb68` 的基準線都記錄了此 token），當時查證 C-120／C-121 時未回頭檢討 C-116。僅文件證據，未執行 runtime | [Customization discovery](https://antigravity.google/docs/customization-discovery.md)；下方 2026-12-15 摘錄；五版 Git 邊界實測；Issue #60 | 2026-12-15 | 官方文件（App／CLI／IDE extensions／IDE）；非 runtime | 已驗證 |
 | C-117 | 防禦性追蹤政策（非外部路徑主張） | 範例：`apps/web/.agents/ORIGINAL_REQUEST.md`、`apps/web/.agents/x/ORIGINAL_REQUEST.md`。 **防禦性追蹤政策，非 runtime 寫入主張**：C-55 的逐字 prompt 性質與現行目錄層 `.agents/` 用途，支持用 `**/.agents/**/ORIGINAL_REQUEST.md` 排除同名檔。未取得工具在 monorepo 子目錄寫入的證據。保留根目錄兩條既有防護；啟用 rules／skills／plugins／agents 白名單時亦應排除 prompt。`docs/ORIGINAL_REQUEST.md`、相似目錄及 `.example` 檔不受此規則影響。 | C-55 歷史證據＋C-115 文件範圍＋五版 Git 邊界與 opt-in 測試 | 2026-09-24 | 政策／Git 實測；子目錄寫入未驗 | 已驗證 |
 
 | ID | 路徑 | 主張 | 依據 | 取證日 | 版本 | 狀態 |
@@ -351,6 +352,11 @@
 
 - **C-74／C-75** — 2026-12-01 起 [Copilot agent-skills](https://code.visualstudio.com/docs/copilot/customization/agent-skills) 頁不再列出技能目錄，改為 “For project and personal skill directories, see Skill locations”，連到 [Agent Skills reference](https://code.visualstudio.com/docs/agents/reference/agent-skills-reference)。該頁原文 “Store project skills in the repository when you want to share them with contributors. Store personal skills in your home directory to use them across workspaces.”，並以表格列出 Copilot Project `.github/skills/`、Personal `~/.copilot/skills/`（另列 Claude 的 `.claude/skills/`、`~/.claude/skills/` 與 Codex 的 `.agents/skills/`、`~/.agents/skills/`）。C-75 應提交、C-74 位於家目錄的判定不變；已加入監控來源 `copilot/agent-skills-reference`，並**只監控該表的 Copilot 列**：同頁已停用的 Local 列與 Codex 段落也重複提到這兩個路徑，整頁的 token 集合看不出 Copilot 列的變化（PR #57 review）。範圍限定後，路徑改名會同時報告舊路徑消失；整列消失則報告檢查失敗、保留舊基準。其餘四個目錄原本就有其他來源見證。
 - **同輪其他路徑** — `~/.claude/skills/codebase-visualizer/...` 是 Claude skills 頁的家目錄範例技能，移除不影響判定；desktop 頁單獨出現的 `settings.local.json` 是 C-03 的語彙別名。Issue #55 的 `~/.claude/projects/`（desktop 頁新增）屬 C-07，判定不變。
+
+### 2026-12-15 `.gemini/config.json` 重新評估（Issue #60，C-116 → C-124）
+
+- **C-124** — [Customization discovery](https://antigravity.google/docs/customization-discovery.md) 頁首 “Available on: Antigravity App, Antigravity CLI, IDE extensions (VS Code, Visual Studio, Eclipse), Antigravity IDE”。〈Personal folders in a shared repository〉原文 “Some teams keep a folder for each person inside a shared repository. To make Antigravity load each person’s customizations from their own folder, add a `.gemini/config.json` file at the repository root”，範例 `"personal_customization_dir": "people/{user}"`；“Antigravity replaces `{user}` with your user name from the `USER` environment variable (`USERNAME` on Windows), or with your operating system account name if that variable isn’t set. It resolves the path from the repository root and reads the `.agents/` folder inside it”；“Customizations in that folder take priority over the project’s own `.agents/` folder.”（§Which customization wins 第 1 順位亦同）。Antigravity skills、subagents、rules 三頁也各有一句交叉說明，例如 skills 頁 “Shared repositories can also set `personal_customization_dir` in `.gemini/config.json` at the repository root (with a `{user}` placeholder) to load per-user skills from a repository folder”。
+- **重新評估的經過** — Issue #60 分類時發現此依據；外部複核（Muse）逐字核對原頁後同意翻案，並要求補上兩個防呆條件（只用 `{user}` 模板、資料夾名稱與帳號一致）與優先序說明，均已寫入五版範本註解與本帳本。
 
 ## 交接輪次紀錄
 

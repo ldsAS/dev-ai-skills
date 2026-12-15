@@ -57,7 +57,7 @@ FENCE_RE = re.compile(r"(?ms)^```[a-zA-Z]*\n(.*?)^```$")
 # (路徑, 是否應該被擋)；括號內為對應的帳本編號，依據見 verification/CLAIMS.md
 CASES = [
     # --- Antigravity 工作區（C-41～C-56）---
-    # C-115 取代 C-41 的無版本限制否定；settings.json 仍不放行（C-116）。
+    # C-115 取代 C-41 的無版本限制否定；settings.json 仍不放行（C-116，現由 C-124 承接）。
     (".agents/AGENTS.md", False),
     (".agents/GEMINI.md", False),
     (".agents/rules.json", False),
@@ -155,7 +155,8 @@ CASES = [
     (".claude/scheduled_tasks.json", True),             # C-107 既有廣域規則已涵蓋
     # --- Gemini CLI（C-21～C-23）---
     (".gemini/settings.json", False),                    # C-21 Workspace 設定
-    (".gemini/config.json", True),                      # C-116 opt-in 預設不啟用
+    (".gemini/config.json", False),                     # C-124 共用 repo 的個人資料夾設定（取代 C-116）
+    (".gemini/config.json.bak", True),                  # 精準放行，不擴及備份
     (".geminiignore", False),                            # C-23 忽略規則，與 .gitignore 同性質
     (".aiexclude", False),                               # C-23
     (".gemini/cache/x", True),

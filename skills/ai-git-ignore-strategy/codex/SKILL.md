@@ -103,6 +103,7 @@ git -c core.fileMode=false diff --summary
 - **Claude Code 團隊 hook 與記憶**：`.claude/hooks/` 放置團隊設定引用的腳本；`.claude/agent-memory/` 是 `memory: project` 的共享記憶。範本預設放行，提交前仍須逐檔審查可執行內容及敏感資訊。私人 hook 應另列精準排除；不共享的記憶使用 `memory: local`，寫入 `.claude/agent-memory-local/`（C-104、C-105）。
 - **Claude Code 團隊 output style**：`.claude/output-styles/` 放團隊共用的 output style，官方定位為 “Put a style here if your team shares it”，範本放行（C-122）。個人的 style 放家目錄 `~/.claude/output-styles/`；每個人選用哪個 style 記在 `.claude/settings.local.json`，仍然排除。output style 會改寫 Claude 的指令，提交前比照規則檔審查內容。
 - **Antigravity 團隊規則與技能登記**：`.agents/AGENTS.md`、`.agents/GEMINI.md`、`.agents/rules.json` 依現行官方文件精準放行（C-115；文件證據，未經本輪實機驗證）；`.agents/skills.json` 也精準放行（C-119；agy CLI 1.2.14 文件及 repo 相對登記的隔離實測）。`rules.json` 可登記巢狀規則及引用共用規則，`skills.json` 的 `entries.path` 可指向 repo 內團隊技能目錄；提交前核對引用的解析位置與團隊可用性，私人絕對／家目錄參照另行處理。`.agents/agents.json` 與 `.agents/plugins.json` 是同一套登記機制的 agent／外掛版本，同樣精準放行（C-120、C-121；官方文件證據）；它們指向的 agent 與外掛目錄不因此放行，外掛可含 hooks 與 MCP server，提交前逐項審查。
+- **Antigravity 共用 repo 的個人資料夾設定**：repo 根目錄的 `.gemini/config.json`，官方用途是讓團隊為每個人指定 repo 內的個人資料夾（`"personal_customization_dir": "people/{user}"`），`{user}` 在各人執行時換成自己的 OS 帳號（`USER`，Windows 為 `USERNAME`）。不提交的話隊友讀不到這個設定，因此範本預設放行（C-124；官方文件，適用 App、CLI、IDE extensions 與 IDE）。提交前確認只用 `{user}` 模板、沒有寫死某個人的路徑，且個人資料夾名稱與各人帳號一致，否則同樣靜默失效。個人資料夾內的自訂優先於專案自己的 `.agents/`，這是官方設計的優先序。
 - 專案原始碼：`.py`, `.html`, `.css`, `.js`, `.ts`, `.sh`, `.bat`, `.ps1`。
 - 文件與維運資料：`README.md`, `DEPLOY.md`, `docs/`, `CHANGELOG.md`。
 - 跨平台 repo policy：`.gitattributes`, `.editorconfig`, `.nvmrc`。
@@ -150,7 +151,6 @@ git -c core.fileMode=false diff --summary
 - `.codex/skills/`, `.claude/skills/`, `.agents/skills/`（跨工具：Codex／Gemini CLI／Antigravity 共用）, `.agent/skills/`（1.x）, `.gemini/skills/`：是本機安裝的第三方 skill、project-owned custom skill，還是**工具自動記錄但官方定位為要共享的**？第三類例如 Claude Code 的 `/verify` 會把可用的建置指令寫進 `.claude/skills/verify/SKILL.md`，官方說明為「so later runs and other agents follow the same steps」—— 這類**應該提交**。
   → 完整判準見下方「技能庫 (Skills) 的性質判準」——**先問技能是怎麼來的，不要憑目錄名決定**。
 - **Antigravity 工作區 agent 定義**：`.agents/agents/<name>/agent.json`（由 agy 1.0.13 二進位內的路徑模板 `{workspace}/.agents/agents/{agent_name}/agent.json` 證實）。agy 1.0.13 二進位顯示 agents 與 skills 有**完全對稱**的 workspace／global 建立路徑函式，且執行期狀態另有去處，性質看似角色宣告。但**尚無人目視過實體檔案** —— **範本預設不放行**，確認內容是角色宣告而非執行狀態後，再把 `# !.agents/agents/` 的註解拿掉。　**2026-08-09 補充**：欄位結構已由 agy 二進位的 protobuf 定義佐證 —— `name`／`displayName`／`description`／`hidden`／`customAgentSpec{customAgent{systemPromptSections, toolNames}}`，全屬靜態角色宣告，無 session／時間戳等執行期欄位（C-87）。**但仍維持不放行**：無人目視過實體檔案、該目錄下是否還有其他檔案未確認、且實際 key 命名（`custom_agent_spec` 或 `customAgentSpec`）未定。
-- **Antigravity 專案 customization 設定**：`.gemini/config.json`（產品 2.17.0 公告，C-116）。可能含 `personal_customization_dir` 等個人路徑；範本預設排除，檢視完整內容及專案分享政策後，才啟用 `# !.gemini/config.json`。公告不證明 CLI 行為，也沒有子目錄設定用途的依據。
 - **Claude Code 開發伺服器啟動設定**：`.claude/launch.json`（C-83）。內容是具名的啟動指令（`runtimeExecutable`／`runtimeArgs`／`port`），性質等同 `.vscode/launch.json`。**範本預設不放行** —— 它可能寫入個人絕對路徑，而且「要不要公開建置方式」是專案決定。確認過內容是相對路徑後，把範本裡 `# !.claude/launch.json` 的註解拿掉即可。
 - `$env:USERPROFILE\.codex\skills\` / `~/.codex/skills/`：這是 user-level Codex skill installation，通常不要整包複製進專案 repo。
 - `*.json`：runtime data，還是 `package.json`, `tsconfig.json`, `manifest.json` 這類 source/config？
@@ -578,9 +578,11 @@ CLAUDE.local.md
 # 僅打開 skills 父目錄；實際 project skill 需用下方 scoped allowlist
 # Workspace 設定，與 .claude/settings.json 同性質的專案層共用設定
 !.gemini/settings.json
-# Antigravity 產品 2.17.0 的專案 customization 設定，不能直接外推 CLI（C-116）。
-# 可能含 personal_customization_dir 等個人路徑；先檢視內容及專案分享政策再啟用。
-# !.gemini/config.json
+# 共用 repo 的個人資料夾設定。官方用途：團隊為每個人在 repo 內指定個人資料夾，
+# 例如 "personal_customization_dir": "people/{user}"；不提交的話隊友讀不到（C-124，取代 C-116）。
+# 只用 {user} 模板，不要寫死某個人的路徑；個人資料夾名稱要與各人的 OS 帳號一致
+# （USER，Windows 為 USERNAME），否則展開後對不上，同樣靜默失效。提交前先看內容。
+!.gemini/config.json
 !.gemini/skills/
 .gemini/skills/*
 # !.gemini/skills/<project-skill>/

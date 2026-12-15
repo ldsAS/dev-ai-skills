@@ -16,11 +16,12 @@ class OptInBoundaryTests(unittest.TestCase):
               mock.patch.object(VERIFIER, "CASES", cases)):
             self.assertEqual([], VERIFIER.check_variant(variant))
 
-    def test_config_opt_in_keeps_private_content_excluded(self):
+    def test_config_default_allow_keeps_private_content_excluded(self):
+        # C-124：.gemini/config.json 改為預設放行（取代 C-116 的註解式 opt-in）。
         for variant in VERIFIER.variants():
             with self.subTest(variant=variant):
                 template = VERIFIER.extract_template(variant)
-                template = template.replace("# !.gemini/config.json", "!.gemini/config.json")
+                self.assertNotIn("# !.gemini/config.json", template)
                 self.check_cases(variant, template, [
                     (".gemini/config.json", False), (".gemini/settings.json", False),
                     (".gemini/tmp/x.json", True), (".gemini/cache/a", True),
