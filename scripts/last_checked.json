@@ -1,14 +1,15 @@
 {
   "schema": 2,
   "versions": {
-    "claude-code": "2.1.346",
+    "claude-code": "2.1.347",
     "codex": "0.177.4",
     "gemini-cli": "0.73.0",
-    "antigravity": "2.40.0"
+    "antigravity": "2.40.1"
   },
   "sources": {
     "antigravity/changelog": {
       "tokens": [
+        ".agent/",
         ".agents/",
         ".agents/agents/",
         ".agents/plugins.json",
@@ -44,6 +45,7 @@
         "~/.gemini/config/hooks.json",
         "~/.gemini/config/plugins",
         "~/.gemini/config/projects/",
+        "~/.gemini/config/projects/default-cli-project.json",
         "~/.gemini/config/skills"
       ]
     },
@@ -60,6 +62,7 @@
         ".gemini/config.json",
         "AGENTS.md",
         "GEMINI.md",
+        "~/.agents/skills/",
         "~/.gemini/AGENTS.md",
         "~/.gemini/GEMINI.md",
         "~/.gemini/antigravity-cli/skills/",
@@ -141,6 +144,7 @@
         ".agents/skills/",
         ".gemini/config.json",
         "/.agents/skills/",
+        "~/.agents/skills/",
         "~/.gemini/antigravity-cli/skills/",
         "~/.gemini/antigravity/skills/",
         "~/.gemini/config/plugins/",
