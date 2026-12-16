@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "versions": {
-    "claude-code": "2.1.347",
-    "codex": "0.177.4",
-    "gemini-cli": "0.73.0",
-    "antigravity": "2.40.1"
+    "claude-code": "2.1.348",
+    "codex": "0.178.0",
+    "gemini-cli": "0.74.0",
+    "antigravity": "2.41.1"
   },
   "sources": {
     "antigravity/changelog": {
@@ -283,7 +283,6 @@
     },
     "claude-code/desktop": {
       "tokens": [
-        "$HOME/.claude/remote/",
         ".claude/",
         ".claude/launch.json",
         ".claude/settings.json",
@@ -292,18 +291,9 @@
         "/.claude/worktrees/",
         "CLAUDE.local.md",
         "CLAUDE.md",
-        "settings.local.json",
         "~/.claude",
-        "~/.claude/",
-        "~/.claude/projects/",
-        "~/.claude/remote/",
-        "~/.claude/remote/ccd-cli/",
-        "~/.claude/remote/plugins/",
-        "~/.claude/remote/run/",
-        "~/.claude/remote/srv/",
         "~/.claude/settings.json",
-        "~/.claude/skills/",
-        "~/.claude/uploads/"
+        "~/.claude/skills/"
       ]
     },
     "claude-code/hooks": {
@@ -377,10 +367,12 @@
         "CLAUDE.local.md",
         "CLAUDE.md",
         "copilot-instructions.md",
+        "~/.claude",
         "~/.claude/",
         "~/.claude/CLAUDE.md",
         "~/.claude/my-project-instructions.md",
         "~/.claude/projects/",
+        "~/.claude/rules",
         "~/.claude/rules/",
         "~/.claude/settings.json"
       ]
@@ -426,7 +418,6 @@
         "/.claude/hooks/helper.sh",
         "/.claude/skills/",
         "CLAUDE.md",
-        "~/.claude/",
         "~/.claude/skills",
         "~/.claude/skills/",
         "~/.claude/skills/.trash/",
@@ -538,6 +529,7 @@
     },
     "copilot/custom-agents": {
       "tokens": [
+        ".agent.md",
         ".github/agents/planner.agent.md",
         ".github/agents/reviewer.agent.md"
       ]
