@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "versions": {
-    "claude-code": "2.1.348",
+    "claude-code": "2.1.351",
     "codex": "0.178.0",
     "gemini-cli": "0.74.0",
-    "antigravity": "2.41.1"
+    "antigravity": "2.41.2"
   },
   "sources": {
     "antigravity/changelog": {
@@ -302,6 +302,8 @@
         "../.claude/projects/.../00893aaf-19fa-41d2-8238-13269b9b3ca0.jsonl",
         "../.claude/projects/.../transcript.jsonl",
         ".claude/",
+        ".claude/agents/",
+        ".claude/commands/",
         ".claude/hooks/",
         ".claude/hooks/answer-project-key.ps1",
         ".claude/hooks/answer-project-key.sh",
