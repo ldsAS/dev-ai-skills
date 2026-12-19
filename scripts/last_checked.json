@@ -1,10 +1,10 @@
 {
   "schema": 2,
   "versions": {
-    "claude-code": "2.1.351",
-    "codex": "0.178.0",
-    "gemini-cli": "0.74.0",
-    "antigravity": "2.41.2"
+    "claude-code": "2.1.353",
+    "codex": "0.179.0",
+    "gemini-cli": "0.74.1",
+    "antigravity": "2.42.0"
   },
   "sources": {
     "antigravity/changelog": {
@@ -81,9 +81,11 @@
         ".gemini/skills/",
         "AGENTS.md",
         "GEMINI.md",
+        "~/.agents/skills/",
         "~/.gemini/GEMINI.md",
         "~/.gemini/antigravity-cli/skills/",
         "~/.gemini/config/mcp_config.json",
+        "~/.gemini/config/skills/",
         "~/.gemini/settings.json",
         "~/.gemini/skills/"
       ]
