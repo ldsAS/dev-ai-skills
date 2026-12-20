@@ -110,6 +110,7 @@
         ".mcp.json",
         "AGENTS.md",
         "~/.claude/plugins/",
+        "~/.gemini/config/mcp_config.json",
         "~/.gemini/config/plugins/",
         "~/.gemini/extensions/"
       ]
