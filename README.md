@@ -1,5 +1,12 @@
 # dev-ai-skills
 
+> [!IMPORTANT]
+> **本倉庫已停止維護並遷移至獨立新倉庫：[`ldsAS/ai-gitignore-audit`](https://github.com/ldsAS/ai-gitignore-audit)**
+>
+> - **新技能名稱**：`ai-gitignore-audit`（單一標準化 Skill 結構，原生支援 `npx skills add ldsAS/ai-gitignore-audit` 與精簡安裝腳本，並改為每週六分級降噪上游監控）。
+> - **舊版相容提醒**：若本機曾安裝舊名 `ai-git-ignore-strategy`，建議改裝新版並手動移除舊資料夾，避免同功能技能重複觸發。
+> - **歷史封存用途**：本倉庫持續保持公開、不改名不刪除，完整保留 2026-04 至 2026-12 的五版架構、PR 演進與 [`verification/rounds/`](./skills/ai-git-ignore-strategy/verification/rounds/) 實測紀錄供對照。
+
 > 集中管理跨 AI 代理工具（Antigravity、Claude Code、GitHub Copilot、Codex⋯⋯）的 **Skills** 技能庫。
 >
 > 每個 skill 依工具提供專用版本：`antigravity/`（Gemini / Antigravity 專用）、`claude/`（Claude Code 專用）、`vscode/`（GitHub Copilot / VS Code 專用）、`codex/`（Codex 專用）、`generic/`（工具無關的通用版本，供其他 AI 工具 fallback）。

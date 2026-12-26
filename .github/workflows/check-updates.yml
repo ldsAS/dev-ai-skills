@@ -1,12 +1,10 @@
 name: Check AI Tools Updates
 
 on:
-  schedule:
-    # UTC 01:15（約台灣時間 09:15）
-    # ⚠️ GitHub 的排程本來就不保證準點，可能延後數十分鐘至數小時，尤其是免費 runner。
-    #    選非整點只能略為降低排隊機率，無法消除延遲 — 這是預期行為，不必當成故障。
-    - cron: '15 1 * * *'
-  workflow_dispatch: # 允許在 Actions 頁面手動觸發，適合驗證與測試
+  # 已於 2026-12-27 停用每日排程，上游監控已遷移至 https://github.com/ldsAS/ai-gitignore-audit
+  # schedule:
+  #   - cron: '15 1 * * *'
+  workflow_dispatch: # 保留手動 dry-run 介面供歷史檢驗（預設不寫入）
     inputs:
       dry_run:
         description: '僅產生報告；不通知、關閉 Issue 或推送 baseline'

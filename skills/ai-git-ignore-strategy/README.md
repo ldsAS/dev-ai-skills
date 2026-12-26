@@ -1,5 +1,10 @@
 # ai-git-ignore-strategy
 
+> [!IMPORTANT]
+> **本技能已獨立重構並改名為 [`ai-gitignore-audit`](https://github.com/ldsAS/ai-gitignore-audit)。**
+>
+> 新版整合為單一工具無關標準包（`SKILL.md` + `assets/gitignore.template` + `references/`），不再維護下方五份重複變體。請移至 [`ldsAS/ai-gitignore-audit`](https://github.com/ldsAS/ai-gitignore-audit) 取得最新版本；本目錄與 [`verification/rounds/`](./verification/rounds/) 完整保留作歷史追溯。
+
 針對各類 AI 代理工具 (Claude Code / Antigravity / GitHub Copilot / Codex / Gemini) 建立 .gitignore 最佳實務的五階段審查流程，並延伸處理跨平台行尾（LF / CRLF）正規化。
 
 ## 適用情境
